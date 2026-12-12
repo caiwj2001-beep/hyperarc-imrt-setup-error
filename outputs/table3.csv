@@ -1,0 +1,8 @@
+axis,HyperArc_M,HyperArc_Sigma,HyperArc_sigma,IMRT_M,IMRT_Sigma,IMRT_sigma
+Anterior-posterior,+0.004,0.042,0.192,+0.008,0.028,0.073
+Superior-inferior,+0.013,0.052,0.128,-0.004,0.123,0.196
+Left-right,+0.045,0.078,0.183,-0.011,0.048,0.108
+Pitch,+0.502,0.582,0.634,+0.331,0.724,0.572
+Roll,+0.146,0.584,0.852,+0.173,0.724,1.015
+Yaw,-0.081,0.499,0.613,-0.284,1.128,1.111
+3D vector,0.228,-,-,0.226,-,-
