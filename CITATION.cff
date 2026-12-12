@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite the article and this repository."
+title: "Setup errors of two intracranial stereotactic workflows: de-identified dataset and analysis code"
+authors:
+  - family-names: "Cai"
+    given-names: "Wenjie"
+    email: "cwj@qzdyyy.com"
+    affiliation: "Department of Radiation Oncology, Quanzhou First Hospital Affiliated to Fujian Medical University, Quanzhou 362002, China"
+version: "1.0.0"
+date-released: "2026-12-11"
+license: "CC-BY-4.0"
+type: dataset
