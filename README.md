@@ -22,6 +22,11 @@ outputs/              outputs of analysis.py (csv)
 | `Data_S1a_CBCT_setup_errors` | one row per pre-treatment kV CBCT: patient code, workflow, fraction, signed and absolute error for three translations (cm) and three rotations (deg) | 273 |
 | `Data_S1b_MV_two_observers` | one row per megavoltage portal image at a non-coplanar couch angle, with two independent blinded observer readings | 69 |
 | `Data_S1c_patients` | one row per patient: code, workflow, age, sex | 56 |
+| `Data_S1d_post_treatment_CBCT` | nine fractions in five patients in which a CBCT was also acquired after delivery: pre-treatment and post-treatment value of all six components | 9 |
+
+The post-treatment sheet is descriptive only: it holds the nine fractions (five HyperArc patients)
+in which a CBCT was acquired after the end of delivery, with the corresponding pre-treatment
+measurement of the same fraction, so that the summary in Supplementary Table S2 can be recomputed.
 
 Cohort: 56 patients treated between January and August 2025 in one department
 (26 HyperArc with an SRS-dedicated immobilization system; 30 conventional IMRT with a
