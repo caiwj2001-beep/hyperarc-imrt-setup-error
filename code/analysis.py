@@ -19,7 +19,7 @@ import numpy as np
 import openpyxl
 from scipy import stats
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(HERE, "data", "S1_Data.xlsx")
 OUT = os.path.join(HERE, "outputs")
 os.makedirs(OUT, exist_ok=True)
@@ -136,8 +136,9 @@ NONMET = {"HA-05", "HA-06", "HA-20"}
 sets_ = [("Primary dataset", R),
          ("Excluding non-metastatic targets", [r for r in R if r["Patient_code"] not in NONMET]),
          ("Excluding errors >= 1.0 cm", [r for r in R if abs(r["AP_cm"]) < 1.0 and abs(r["LR_cm"]) < 1.0 and abs(r["SI_cm"]) < 1.0]),
-         ("Excluding values of exactly 3.0 deg",
-          [r for r in R if not any(abs(r[k] - 3.0) < 1e-9 for k in ("Pitch_abs_deg", "Roll_abs_deg", "Yaw_abs_deg"))])]
+         ("Excluding pitch or roll values of exactly 3.0 deg",
+          [r for r in R if not any(abs(r[k] - 3.0) < 1e-9 for k in ("Pitch_abs_deg", "Roll_abs_deg"))]),
+         ("Excluding the patient treated in one fraction", [r for r in R if r["Patient_code"] != "HA-21"])]
 with open(os.path.join(OUT, "tableS3.csv"), "w", encoding="utf-8") as fh:
     fh.write("axis,analysis_set,n_HyperArc,n_IMRT,HyperArc_median_IQR,IMRT_median_IQR,p\n")
     for name, ab, sgn, unit in AX:
