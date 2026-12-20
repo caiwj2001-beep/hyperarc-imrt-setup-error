@@ -8,7 +8,7 @@ This repository contains the de-identified dataset and the analysis code for the
 ## Contents
 
 ```
-data/S1_Data.xlsx     de-identified record-level data (4 sheets)
+data/S1_Data.xlsx     de-identified record-level data (5 sheets)
 code/analysis.py      reproduces Tables 2-4 and Supplementary Table S3
 code/flow_figure.py   reproduces the participant-flow figure (Figure 1)
 outputs/              outputs of analysis.py (csv)
@@ -18,10 +18,10 @@ outputs/              outputs of analysis.py (csv)
 
 | sheet | contents | rows |
 |---|---|---|
-| `Data_dictionary` | variable definitions, units, sign convention, provenance | 13 |
+| `Data_dictionary` | variable definitions, units, sign convention, provenance | 15 |
 | `Data_S1a_CBCT_setup_errors` | one row per pre-treatment kV CBCT: patient code, workflow, fraction, signed and absolute error for three translations (cm) and three rotations (deg) | 273 |
-| `Data_S1b_MV_two_observers` | one row per megavoltage portal image at a non-coplanar couch angle, with two independent blinded observer readings | 69 |
-| `Data_S1c_patients` | one row per patient: code, workflow, age, sex | 56 |
+| `Data_S1b_MV_two_observers` | one row per megavoltage portal image at a non-coplanar couch angle, with two independent blinded observer readings; the fraction is complete for all 69 images (24 patient-fraction combinations) | 69 |
+| `Data_S1c_patients` | one row per patient: code, workflow, age, sex, primary tumour, number of intracranial lesions, PGTV volume (cm3, sum over all lesions), prescribed dose (Gy), dose per fraction (Gy) and planning margin (mm) | 56 |
 | `Data_S1d_post_treatment_CBCT` | nine fractions in five patients in which a CBCT was also acquired after delivery: pre-treatment and post-treatment value of all six components | 9 |
 
 The post-treatment sheet is descriptive only: it holds the nine fractions (five HyperArc patients)
@@ -36,6 +36,10 @@ and 69 non-coplanar megavoltage images in 6 patients.
 **De-identification.** Patient codes (HA-01…HA-26, IMRT-01…IMRT-30) replace names; hospital
 numbers and dates are not included. The mapping to the clinical record is held by the
 corresponding author and is not part of this repository.
+
+## Version
+
+Version 1.2.0 (tagged `v1.2.0`) corresponds to the revised manuscript: `Data_S1c_patients` now contains the patient-level characteristics of Table 1 and the fraction in `Data_S1b_MV_two_observers` is complete.
 
 ## Reproducing the results
 
@@ -52,8 +56,10 @@ python code/analysis.py
   from signed values, with Σ corrected for the number of fractions per patient
   (Σ = sqrt(Var(mean_i) − σ²·mean(1/n_i)); σ is the pooled within-patient SD)
 - `outputs/table4.csv` — non-coplanar errors by couch angle (45°, 315°, 90°) and combined
-- `outputs/tableS3.csv` — sensitivity analyses: four analysis sets × per-fraction and
-  per-patient levels
+- `outputs/tableS3.csv` — sensitivity analyses: five analysis sets (primary; excluding non-metastatic
+targets; excluding translational errors of 1.0 cm or more; excluding pitch or roll values of
+exactly 3.0 degrees; excluding the patient treated in one fraction) × per-fraction and per-patient
+levels
 
 Key values reproduced: anterior-posterior 0.107 ± 0.168 vs 0.056 ± 0.052 cm
 (p < 0.001 per fraction and per patient); superior-inferior 0.101 ± 0.095 vs 0.172 ± 0.136 cm;
