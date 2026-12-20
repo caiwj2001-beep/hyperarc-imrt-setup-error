@@ -6,7 +6,7 @@ authors:
     given-names: "Wenjie"
     email: "cwj@qzdyyy.com"
     affiliation: "Department of Radiation Oncology, Quanzhou First Hospital Affiliated to Fujian Medical University, Quanzhou 362002, China"
-version: "1.0.0"
-date-released: "2026-12-11"
+version: "1.2.0"
+date-released: "2026-12-20"
 license: "CC-BY-4.0"
 type: dataset
