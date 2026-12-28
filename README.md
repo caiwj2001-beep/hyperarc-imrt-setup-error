@@ -39,7 +39,7 @@ corresponding author and is not part of this repository.
 
 ## Version
 
-Version 1.2.0 (tagged `v1.2.0`) corresponds to the revised manuscript: `Data_S1c_patients` now contains the patient-level characteristics of Table 1 and the fraction in `Data_S1b_MV_two_observers` is complete.
+Version 1.3.0 (tagged `v1.3.0`) corresponds to the revised manuscript: `Data_S1c_patients` now contains the patient-level characteristics of Table 1 and the fraction in `Data_S1b_MV_two_observers` is complete and gives 25 patient-fraction combinations.
 
 ## Reproducing the results
 
